@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Expense Tracker — Sample App by Muhammad Ahtisham Irfan</title>
+<meta name="description" content="A clean vanilla JavaScript expense tracker sample: add, filter and summarise expenses with localStorage persistence.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <p class="badge">Sample / Demo Project</p>
+    <h1>💰 Expense Tracker</h1>
+    <p class="sub">Track daily spending in seconds. Data stays in your browser (localStorage) — nothing is sent anywhere.</p>
+  </div>
+</header>
+<main id="main" class="wrap">
+  <section class="cards" aria-label="Summary">
+    <article class="card"><h2>Total Spent</h2><p class="big" id="totalAmount">Rs 0</p><p class="muted" id="totalCount">0 expenses</p></article>
+    <article class="card"><h2>This Month</h2><p class="big" id="monthAmount">Rs 0</p><p class="muted" id="monthLabel"></p></article>
+    <article class="card"><h2>Top Category</h2><p class="big" id="topCategory">—</p><p class="muted" id="topCategoryAmount"></p></article>
+  </section>
+
+  <section class="panel" aria-labelledby="addHeading">
+    <h2 id="addHeading">Add Expense</h2>
+    <form id="expenseForm">
+      <label>Title<input id="title" type="text" placeholder="e.g. Groceries" required maxlength="60"></label>
+      <label>Amount (Rs)<input id="amount" type="number" min="1" step="any" placeholder="500" required></label>
+      <label>Category
+        <select id="category">
+          <option>Food</option><option>Transport</option><option>Bills</option>
+          <option>Shopping</option><option>Health</option><option>Education</option><option>Other</option>
+        </select>
+      </label>
+      <label>Date<input id="date" type="date" required></label>
+      <button type="submit">Add Expense</button>
+    </form>
+    <p id="formMsg" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="panel" aria-labelledby="listHeading">
+    <div class="listHead">
+      <h2 id="listHeading">Expenses</h2>
+      <label class="filter">Filter
+        <select id="filter">
+          <option value="All">All categories</option><option>Food</option><option>Transport</option>
+          <option>Bills</option><option>Shopping</option><option>Health</option><option>Education</option><option>Other</option>
+        </select>
+      </label>
+    </div>
+    <div id="categorySummary" class="chips" aria-label="Category summary"></div>
+    <ul id="expenseList" class="list"></ul>
+    <p id="empty" class="muted">No expenses yet. Add your first one above.</p>
+  </section>
+</main>
+<footer class="wrap foot">
+  <p>Sample project by <strong>Muhammad Ahtisham Irfan</strong> — Front-End Developer &amp; Virtual Assistant, Okara, Pakistan.</p>
+  <p><a href="https://www.linkedin.com/in/muhammad-ahtisham-irfan/">LinkedIn</a> · <a href="https://www.fiverr.com/ahtisham_irfan">Fiverr</a> · <a href="https://wa.me/923079783046">WhatsApp</a> · <a href="mailto:ahtishamsoftwaredeveloper@gmail.com">Email</a></p>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
