@@ -3,62 +3,118 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Expense Tracker — Sample App by Muhammad Ahtisham Irfan</title>
-<meta name="description" content="A clean vanilla JavaScript expense tracker sample: add, filter and summarise expenses with localStorage persistence.">
+<title>Expense Tracker — Muhammad Ahtisham Irfan</title>
+<meta name="description" content="A sample expense tracker in plain JavaScript: add, filter and summarise spending. Data stays in your browser.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="topbar">
-  <div class="wrap">
-    <p class="badge">Sample / Demo Project</p>
-    <h1>💰 Expense Tracker</h1>
-    <p class="sub">Track daily spending in seconds. Data stays in your browser (localStorage) — nothing is sent anywhere.</p>
-  </div>
-</header>
-<main id="main" class="wrap">
-  <section class="cards" aria-label="Summary">
-    <article class="card"><h2>Total Spent</h2><p class="big" id="totalAmount">Rs 0</p><p class="muted" id="totalCount">0 expenses</p></article>
-    <article class="card"><h2>This Month</h2><p class="big" id="monthAmount">Rs 0</p><p class="muted" id="monthLabel"></p></article>
-    <article class="card"><h2>Top Category</h2><p class="big" id="topCategory">—</p><p class="muted" id="topCategoryAmount"></p></article>
-  </section>
 
-  <section class="panel" aria-labelledby="addHeading">
-    <h2 id="addHeading">Add Expense</h2>
-    <form id="expenseForm">
-      <label>Title<input id="title" type="text" placeholder="e.g. Groceries" required maxlength="60"></label>
-      <label>Amount (Rs)<input id="amount" type="number" min="1" step="any" placeholder="500" required></label>
-      <label>Category
+<nav>
+  <div class="wrap nav-in">
+    <a class="wordmark" href="#top">Expense Tracker <span>— a sample app</span></a>
+    <div class="nav-links">
+      <a class="hide-m" href="#add">Add</a>
+      <a class="hide-m" href="#list">Expenses</a>
+      <a class="cta" href="https://wa.me/923079783046?text=Hi%20Ahtisham%2C%20I%20saw%20your%20Expense%20Tracker%20sample" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+  </div>
+</nav>
+
+<div class="wrap" id="top">
+
+<header class="hero">
+  <p class="kicker">Sample project · Plain JavaScript</p>
+  <h1>Where the money went, <em>written down plainly.</em></h1>
+  <p class="lede">Add an expense in seconds, filter by category, and see the month at a glance. Everything is stored in your own browser — nothing is sent anywhere.</p>
+  <p class="honest">A sample built to show clean front-end work: forms, filtering, summaries, and localStorage persistence. It is not a product and holds no real accounts.</p>
+</header>
+
+<section aria-labelledby="summary-title">
+  <div class="sec-head">
+    <span class="sec-no">01</span><h2 id="summary-title">Summary</h2>
+    <p class="sec-note">Live, as you type</p>
+  </div>
+  <div class="summary-rows">
+    <div class="summary-row">
+      <span class="summary-label">Total spent</span>
+      <span class="summary-value" id="totalAmount">Rs 0</span>
+      <span class="summary-note" id="totalCount">0 expenses</span>
+    </div>
+    <div class="summary-row">
+      <span class="summary-label">This month</span>
+      <span class="summary-value" id="monthAmount">Rs 0</span>
+      <span class="summary-note" id="monthLabel"></span>
+    </div>
+    <div class="summary-row">
+      <span class="summary-label">Top category</span>
+      <span class="summary-value" id="topCategory">—</span>
+      <span class="summary-note" id="topCategoryAmount"></span>
+    </div>
+  </div>
+</section>
+
+<section id="add" aria-labelledby="addHeading">
+  <div class="sec-head">
+    <span class="sec-no">02</span><h2 id="addHeading">Add an expense</h2>
+  </div>
+  <form id="expenseForm">
+    <div class="field-grid">
+      <label class="field" for="title">Title
+        <input id="title" type="text" placeholder="e.g. Groceries" required maxlength="60">
+      </label>
+      <label class="field" for="amount">Amount (Rs)
+        <input id="amount" type="number" min="1" step="any" placeholder="500" required>
+      </label>
+      <label class="field" for="category">Category
         <select id="category">
           <option>Food</option><option>Transport</option><option>Bills</option>
           <option>Shopping</option><option>Health</option><option>Education</option><option>Other</option>
         </select>
       </label>
-      <label>Date<input id="date" type="date" required></label>
-      <button type="submit">Add Expense</button>
-    </form>
-    <p id="formMsg" role="status" aria-live="polite"></p>
-  </section>
-
-  <section class="panel" aria-labelledby="listHeading">
-    <div class="listHead">
-      <h2 id="listHeading">Expenses</h2>
-      <label class="filter">Filter
-        <select id="filter">
-          <option value="All">All categories</option><option>Food</option><option>Transport</option>
-          <option>Bills</option><option>Shopping</option><option>Health</option><option>Education</option><option>Other</option>
-        </select>
+      <label class="field" for="date">Date
+        <input id="date" type="date" required>
       </label>
     </div>
-    <div id="categorySummary" class="chips" aria-label="Category summary"></div>
-    <ul id="expenseList" class="list"></ul>
-    <p id="empty" class="muted">No expenses yet. Add your first one above.</p>
-  </section>
-</main>
-<footer class="wrap foot">
-  <p>Sample project by <strong>Muhammad Ahtisham Irfan</strong> — Front-End Developer &amp; Virtual Assistant, Okara, Pakistan.</p>
-  <p><a href="https://www.linkedin.com/in/muhammad-ahtisham-irfan/">LinkedIn</a> · <a href="https://www.fiverr.com/ahtisham_irfan">Fiverr</a> · <a href="https://wa.me/923079783046">WhatsApp</a> · <a href="mailto:ahtishamsoftwaredeveloper@gmail.com">Email</a></p>
+    <div class="form-actions">
+      <button class="btn btn-solid" type="submit">Add expense</button>
+    </div>
+    <p id="formMsg" class="form-msg" role="status" aria-live="polite"></p>
+  </form>
+</section>
+
+<section id="list" aria-labelledby="listHeading">
+  <div class="sec-head">
+    <span class="sec-no">03</span><h2 id="listHeading">Expenses</h2>
+    <label class="filter" for="filter">Filter
+      <select id="filter">
+        <option value="All">All categories</option><option>Food</option><option>Transport</option>
+        <option>Bills</option><option>Shopping</option><option>Health</option><option>Education</option><option>Other</option>
+      </select>
+    </label>
+  </div>
+  <div id="categorySummary" class="cat-rows" aria-label="Category summary"></div>
+  <ul id="expenseList" class="expense-list"></ul>
+  <p id="empty" class="empty">No expenses yet. Add your first one above.</p>
+</section>
+
+<section class="about" aria-labelledby="about-title">
+  <div class="sec-head">
+    <span class="sec-no">04</span><h2 id="about-title">Who made this</h2>
+  </div>
+  <p>I am Muhammad Ahtisham Irfan, a front-end developer and virtual assistant in Okara, Pakistan. Small tools like this one — fast, honest, no sign-up walls — are the same standard I bring to client websites and remote support work.</p>
+  <div class="contact-lines">
+    <a href="https://wa.me/923079783046" target="_blank" rel="noopener"><span>WhatsApp</span><span>+92 307 9783046</span></a>
+    <a href="https://www.linkedin.com/in/ahtisham-irfan/" target="_blank" rel="noopener"><span>LinkedIn</span><span>in/ahtisham-irfan</span></a>
+    <a href="mailto:ahtishamsoftwaredeveloper@gmail.com"><span>Email</span><span>ahtishamsoftwaredeveloper@gmail.com</span></a>
+  </div>
+</section>
+
+<footer>
+  <span>Expense Tracker — a sample project by Muhammad Ahtisham Irfan.</span>
+  <span>Okara, Pakistan · Remote, worldwide</span>
 </footer>
+
+</div>
 <script src="script.js"></script>
 </body>
 </html>

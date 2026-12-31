@@ -76,7 +76,7 @@ $("expenseForm").addEventListener("submit", (ev) => {
   save(); render();
   ev.target.reset();
   $("date").value = new Date().toISOString().slice(0, 10);
-  $("formMsg").textContent = "Expense added ✔";
+  $("formMsg").textContent = "Expense added.";
 });
 
 $("filter").addEventListener("change", render);
